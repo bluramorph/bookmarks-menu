@@ -1,0 +1,14 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Extension packaging / signing keys
+*.pem
+*.crx
+*.zip
+
+# Editors & logs
+.vscode/
+.idea/
+*.log

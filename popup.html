@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bookmarks Menu</title>
+  <link rel="stylesheet" href="styles/popup.css">
+</head>
+<body data-theme="system" data-width="320">
+  <div class="app" id="app">
+    <!-- Top Search Header -->
+    <header class="search-header">
+      <div class="search-box">
+        <svg class="search-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+          <path fill="currentColor" d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85zm-5.242.656a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/>
+        </svg>
+        <input
+          type="text"
+          id="search-input"
+          class="search-input"
+          placeholder="Search bookmarks…"
+          autocomplete="off"
+          spellcheck="false"
+          aria-label="Search bookmarks"
+        >
+        <button
+          type="button"
+          id="search-clear"
+          class="icon-btn search-clear hidden"
+          title="Clear search (Esc)"
+          aria-label="Clear search"
+        >
+          <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
+            <path fill="currentColor" d="M4.22 4.22a.75.75 0 0 1 1.06 0L8 6.94l2.72-2.72a.75.75 0 1 1 1.06 1.06L9.06 8l2.72 2.72a.75.75 0 1 1-1.06 1.06L8 9.06l-2.72 2.72a.75.75 0 0 1-1.06-1.06L6.94 8 4.22 5.28a.75.75 0 0 1 0-1.06z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Scrollable Bookmark Tree / Search Results -->
+    <main class="tree-container" id="tree-container" tabindex="-1">
+      <div id="tree-root" class="tree-root" role="tree" aria-label="Bookmarks"></div>
+      <div id="empty-state" class="empty-state hidden" role="status"></div>
+    </main>
+
+    <!-- Sticky Footer -->
+    <footer class="footer">
+      <button type="button" id="btn-manage" class="footer-link" title="Open Bookmark Manager">
+        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+          <path fill="currentColor" d="M3 2.75C3 1.784 3.784 1 4.75 1h6.5c.966 0 1.75.784 1.75 1.75v11.5a.75.75 0 0 1-1.227.579L8 11.722l-3.773 3.107A.75.75 0 0 1 3 14.25V2.75zm1.75-.25a.25.25 0 0 0-.25.25v9.91l3.023-2.489a.75.75 0 0 1 .954 0l3.023 2.49V2.75a.25.25 0 0 0-.25-.25h-6.5z"/>
+        </svg>
+        <span>Manage Bookmarks</span>
+      </button>
+
+      <div class="footer-actions">
+        <button
+          type="button"
+          id="btn-collapse-all"
+          class="icon-btn footer-icon-btn"
+          title="Collapse all folders"
+          aria-label="Collapse all folders"
+        >
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+            <path fill="currentColor" d="M4.22 6.03a.75.75 0 0 1 1.06 0L8 8.75l2.72-2.72a.75.75 0 1 1 1.06 1.06l-3.25 3.25a.75.75 0 0 1-1.06 0L4.22 7.09a.75.75 0 0 1 0-1.06z"/>
+            <path fill="currentColor" d="M3.5 2.75a.75.75 0 0 1 .75-.75h7.5a.75.75 0 0 1 0 1.5h-7.5a.75.75 0 0 1-.75-.75z" opacity="0.65"/>
+            <path fill="currentColor" d="M4.22 10.53a.75.75 0 0 1 1.06 0L8 13.25l2.72-2.72a.75.75 0 1 1 1.06 1.06l-3.25 3.25a.75.75 0 0 1-1.06 0l-3.25-3.25a.75.75 0 0 1 0-1.06z" opacity="0.5"/>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          id="btn-settings"
+          class="icon-btn footer-icon-btn"
+          title="Settings"
+          aria-label="Settings"
+          aria-expanded="false"
+        >
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+            <path fill="currentColor" d="M7.07 1.38a1 1 0 0 1 1.86 0l.35.87a1 1 0 0 0 1.3.55l.86-.37a1 1 0 0 1 1.31 1.31l-.37.86a1 1 0 0 0 .55 1.3l.87.35a1 1 0 0 1 0 1.86l-.87.35a1 1 0 0 0-.55 1.3l.37.86a1 1 0 0 1-1.31 1.31l-.86-.37a1 1 0 0 0-1.3.55l-.35.87a1 1 0 0 1-1.86 0l-.35-.87a1 1 0 0 0-1.3-.55l-.86.37a1 1 0 0 1-1.31-1.31l.37-.86a1 1 0 0 0-.55-1.3l-.87-.35a1 1 0 0 1 0-1.86l.87-.35a1 1 0 0 0 .55-1.3l-.37-.86a1 1 0 0 1 1.31-1.31l.86.37a1 1 0 0 0 1.3-.55l.35-.87zM8 10.25a2.25 2.25 0 1 0 0-4.5 2.25 2.25 0 0 0 0 4.5z"/>
+          </svg>
+        </button>
+      </div>
+    </footer>
+
+    <!-- Inline Settings Panel -->
+    <section id="settings-panel" class="settings-panel hidden" aria-label="Settings">
+      <div class="settings-header">
+        <button type="button" id="btn-settings-back" class="icon-btn" title="Back to bookmarks" aria-label="Back to bookmarks">
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+            <path fill="currentColor" d="M9.78 3.22a.75.75 0 0 1 0 1.06L6.06 8l3.72 3.72a.75.75 0 1 1-1.06 1.06L4.47 8.53a.75.75 0 0 1 0-1.06l4.25-4.25a.75.75 0 0 1 1.06 0z"/>
+          </svg>
+        </button>
+        <h2 class="settings-title">Settings</h2>
+      </div>
+
+      <div class="settings-body">
+        <div class="setting-group">
+          <label class="setting-label">Top-level layout</label>
+          <div class="segmented" data-setting="rootLayout">
+            <button type="button" class="segmented-btn" data-value="bookmarks-bar-top">Bookmarks Bar first</button>
+            <button type="button" class="segmented-btn" data-value="show-roots">Root folders</button>
+          </div>
+          <p class="setting-hint">Show Bookmarks Bar items directly at top, or group under root folders.</p>
+        </div>
+
+        <div class="setting-group">
+          <label class="setting-label">Left-click opens bookmark in</label>
+          <div class="segmented" data-setting="openBehavior">
+            <button type="button" class="segmented-btn" data-value="current-tab">Current tab</button>
+            <button type="button" class="segmented-btn" data-value="new-tab">New tab</button>
+          </div>
+          <p class="setting-hint">Cmd/Ctrl+Click or middle-click always opens in a background tab.</p>
+        </div>
+
+        <div class="setting-group">
+          <label class="setting-label">Appearance</label>
+          <div class="segmented" data-setting="theme">
+            <button type="button" class="segmented-btn" data-value="system">System</button>
+            <button type="button" class="segmented-btn" data-value="light">Light</button>
+            <button type="button" class="segmented-btn" data-value="dark">Dark</button>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <label class="setting-label">Menu width</label>
+          <div class="segmented" data-setting="popupWidth">
+            <button type="button" class="segmented-btn" data-value="280">Compact</button>
+            <button type="button" class="segmented-btn" data-value="320">Default</button>
+            <button type="button" class="segmented-btn" data-value="380">Wide</button>
+          </div>
+        </div>
+
+        <div class="setting-group setting-row">
+          <div>
+            <div class="setting-label">Keyboard shortcut</div>
+            <div class="setting-hint" id="shortcut-display">Option+B (Alt+B)</div>
+          </div>
+          <button type="button" id="btn-shortcuts" class="btn-secondary">Customize</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Custom Right-Click Context Menu -->
+    <div id="context-menu" class="context-menu hidden" role="menu"></div>
+
+    <!-- Inline Modal (Edit / Rename / New Folder / Confirm Delete) -->
+    <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <h3 id="modal-title" class="modal-title"></h3>
+        <form id="modal-form" class="modal-form">
+          <div id="modal-fields" class="modal-fields"></div>
+          <p id="modal-message" class="modal-message hidden"></p>
+          <div class="modal-actions">
+            <button type="button" id="modal-cancel" class="btn-secondary">Cancel</button>
+            <button type="submit" id="modal-confirm" class="btn-primary">Save</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Floating Toast -->
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

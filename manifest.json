@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "Bookmarks Menu",
+  "version": "1.0.0",
+  "description": "A clean, fast Firefox-style expandable bookmarks dropdown menu right in your toolbar.",
+  "permissions": [
+    "bookmarks",
+    "favicon",
+    "storage",
+    "tabs"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Bookmarks Menu",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+B",
+        "mac": "Alt+B"
+      },
+      "description": "Open Bookmarks Menu"
+    }
+  }
+}
