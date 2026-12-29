@@ -7,6 +7,7 @@
 *.pem
 *.crx
 *.zip
+dist/
 
 # Editors & logs
 .vscode/
